@@ -1,0 +1,9 @@
+device_name,role,wired_or_wifi,room
+ISP Fiber ONT,Fiber modem / optical network termination,Wired (fiber in; Ethernet out),Living room
+ISP Fiber ONT,Primary router / DHCP gateway,Wired (Ethernet uplink); Wi-Fi disabled,Living room
+Dual-Band Wi-Fi Router,Wi-Fi access point,Wired (Ethernet backhaul),Living room
+Dual-Band Wi-Fi Router,Network switch (LAN ports),Wired (Ethernet),Living room
+Partner Laptop,Work laptop,Wi-Fi,Home office
+Partner Smartphone,Mobile phone,Wi-Fi,Home office
+Network Printer,Shared office printer,Wi-Fi,Home office
+Smart TV,Streaming / entertainment device,Wi-Fi,Living room
