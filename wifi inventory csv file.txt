@@ -1,0 +1,59 @@
+Microsoft Windows [Version 10.0.26100.9711]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\DELL>ipconfig /all > ca_wfh_laptop_details.txt
+
+C:\Users\DELL>ipconfig /all
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : DESKTOP-MB4PHK3
+   Primary Dns Suffix  . . . . . . . :
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+
+Wireless LAN adapter Local Area Connection* 1:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . :
+   Description . . . . . . . . . . . : Microsoft Wi-Fi Direct Virtual Adapter
+   Physical Address. . . . . . . . . : 9E-B6-D0-D7-A0-7D
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+Wireless LAN adapter Local Area Connection* 2:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . :
+   Description . . . . . . . . . . . : Microsoft Wi-Fi Direct Virtual Adapter #2
+   Physical Address. . . . . . . . . : AE-B6-D0-D7-A0-7D
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+
+Wireless LAN adapter Wi-Fi:
+
+   Connection-specific DNS Suffix  . :
+   Description . . . . . . . . . . . : Killer Wireless-n/a/ac 1535 Wireless Network Adapter
+   Physical Address. . . . . . . . . : 9C-B6-D0-D7-A0-7D
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   IPv6 Address. . . . . . . . . . . : 2401:4900:8f72:ef35:254f:646d:aa5e:f506(Preferred)
+   Temporary IPv6 Address. . . . . . : 2401:4900:8f72:ef35:3552:eed5:cbbc:c1b7(Preferred)
+   Link-local IPv6 Address . . . . . : fe80::b326:172a:6be8:e233%5(Preferred)
+   IPv4 Address. . . . . . . . . . . : 192.168.1.4(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : 18 December 2026 12:38:38
+   Lease Expires . . . . . . . . . . : 20 December 2026 11:46:55
+   Default Gateway . . . . . . . . . : fe80::32bd:13ff:fef3:ea90%5
+                                       192.168.1.1
+   DHCP Server . . . . . . . . . . . : 192.168.1.1
+   DHCPv6 IAID . . . . . . . . . . . : 94156496
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-30-5F-AE-EB-9C-B6-D0-D7-A0-7D
+   DNS Servers . . . . . . . . . . . : fe80::32bd:13ff:fef3:ea90%5
+                                       192.168.1.1
+                                       fe80::32bd:13ff:fef3:ea90%5
+   Primary WINS Server . . . . . . . : 192.168.1.1
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+C:\Users\DELL>
