@@ -1,0 +1,33 @@
+HOTEL SABARMATI RESIDENCY
+IP ADDRESS AND SUBNET WORKSHEET
+
+ACTUAL IPCONFIG /ALL OUTPUT
+[Paste complete command output here]
+
+WORKED EXAMPLE ONLY - replace with calculations from your actual hotspot
+
+IPv4 Address: 172.20.10.2
+Default Gateway: 172.20.10.1
+Subnet Mask: 255.255.255.240
+
+LINE-BY-LINE WORKINGS
+1. Binary mask = 11111111.11111111.11111111.11110000
+2. Network bits = 8 + 8 + 8 + 4 = 28
+3. Prefix length = /28
+4. Host bits = 32 - 28 = 4
+5. Total addresses = 2^4 = 16
+6. Usable hosts = 16 - 2 = 14
+7. Block size = 256 - 240 = 16
+8. Network address = IP AND mask = 172.20.10.0
+9. Broadcast address = network + 15 = 172.20.10.15
+10. First usable address = network + 1 = 172.20.10.1
+11. Last usable address = broadcast - 1 = 172.20.10.14
+
+FINAL RESULTS (EXAMPLE)
+Network Address: 172.20.10.0
+Broadcast Address: 172.20.10.15
+Subnet Mask: 255.255.255.240
+Prefix Length: /28
+Number of Usable Hosts: 14
+First Usable Address: 172.20.10.1
+Last Usable Address: 172.20.10.14

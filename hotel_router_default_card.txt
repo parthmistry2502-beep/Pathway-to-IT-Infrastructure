@@ -1,0 +1,10 @@
+HOTEL SABARMATI RESIDENCY
+Front Desk - Router Default Setup Card
+
+Default Gateway : [Enter actual gateway]
+DHCP Enabled    : [Enter actual value]
+DHCP Server     : [Enter actual DHCP server]
+Lease Obtained  : [Enter actual date and time]
+Lease Expires   : [Enter actual date and time]
+
+Router Login URL: http://[Default Gateway]
