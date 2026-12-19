@@ -1,0 +1,10 @@
+led_or_port,idle_state,busy_state
+Power LED,Solid,Solid
+Internet LED,Solid,Blinking
+WLAN LED,Blinking,Blinking rapidly
+LAN1 LED,Off,Off
+LAN2 LED,Off,Off
+WAN port,Connected,Connected
+LAN1 port,Unused,Unused
+LAN2 port,Unused,Unused
+Power port,Connected,Connected
