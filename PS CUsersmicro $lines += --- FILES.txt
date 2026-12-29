@@ -1,0 +1,27 @@
+PS C:\Users\micro> $lines += "--- FILES IN FOLDER ---"
+PS C:\Users\micro>
+PS C:\Users\micro> Get-ChildItem -Path $folder -File | Where-Object { $_.Name -ne "diagnostic_index.txt" } | ForEach-Object {
+>>     $tool = if ($toolMap.ContainsKey($_.Name)) { $toolMap[$_.Name] } else { "Unknown / Manual Capture" }
+>>     $lines += "$($_.Name) - Produced by: $tool"
+>> }
+PS C:\Users\micro> $lines += "diagnostic_index.txt - Produced by: PowerShell index script"
+PS C:\Users\micro> $lines += ""
+PS C:\Users\micro> $lines += "--- COMPONENT SUMMARY (UPDATE STATUS & QUOTED EVIDENCE) ---"
+PS C:\Users\micro> $lines += "CPU: [OK/CHECK] - Evidence: `"<paste quoted line from systeminfo/msinfo32/dxdiag>`""
+PS C:\Users\micro> $lines += "RAM: [OK/CHECK] - Evidence: `"<paste quoted line from systeminfo/msinfo32/dxdiag>`""
+PS C:\Users\micro> $lines += "Storage: [OK/CHECK] - Evidence: `"<paste quoted line from storage_health.txt>`""
+PS C:\Users\micro> $lines += "Display: [OK/CHECK] - Evidence: `"<paste quoted line from dxdiag.txt>`""
+PS C:\Users\micro> $lines += "Events: [OK/CHECK] - Evidence: `"<paste quoted line from recent_errors.txt>`""
+PS C:\Users\micro> $lines += ""
+PS C:\Users\micro> $lines += "PSU voltage: LAB ONLY - multimeter, not tested at home"
+PS C:\Users\micro>
+PS C:\Users\micro> $lines | Out-File -FilePath $indexFile -Encoding utf8
+PS C:\Users\micro> Write-Host "Created $indexFile. Please edit it to add your OK/CHECK status and quoted lines."
+Created mehta_rao_diag\diagnostic_index.txt. Please edit it to add your OK/CHECK status and quoted lines.
+PS C:\Users\micro>
+PS C:\Users\micro> # Zip the folder (removes old zip if present)
+PS C:\Users\micro> if (Test-Path $zipFile) { Remove-Item $zipFile -Force }
+PS C:\Users\micro> Compress-Archive -Path $folder -DestinationPath $zipFile
+PS C:\Users\micro> Write-Host "Created $zipFile (re-run Compress-Archive after editing diagnostic_index.txt)."
+Created mehta_rao_diag.zip (re-run Compress-Archive after editing diagnostic_index.txt).
+PS C:\Users\micro>
