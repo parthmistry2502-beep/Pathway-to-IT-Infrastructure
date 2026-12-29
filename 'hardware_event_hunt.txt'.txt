@@ -1,0 +1,64 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\micro> $cmd = "Get-WinEvent -FilterHashtable @{LogName='System';ProviderName='disk','Microsoft-Windows-WHEA-Logger','Microsoft-Windows-Kernel-Power';StartTime=(Get-Date).AddDays(-30)} -ErrorAction SilentlyContinue | Group-Object ProviderName,Id | Select-Object Count,Name"
+PS C:\Users\micro>
+PS C:\Users\micro> "Command: $cmd" | Out-File -FilePath "hardware_event_hunt.txt" -Encoding utf8
+PS C:\Users\micro>
+PS C:\Users\micro> $results = Invoke-Expression $cmd
+PS C:\Users\micro>
+PS C:\Users\micro> if ($results) {
+>>     $results | Format-Table -AutoSize | Out-String | Out-File -FilePath "hardware_event_hunt.txt" -Append -Encoding utf8
+>> } else {
+>>     "Zero events found" | Out-File -FilePath "hardware_event_hunt.txt" -Append -Encoding utf8
+>> }
+PS C:\Users\micro> CMD='journalctl -k --since "30 days ago" | grep -Ei "i/o error|mce|hardware error"'
+CMD=journalctl -k --since "30 days ago" | grep -Ei "i/o error|mce|hardware
+error" : The term 'CMD=journalctl -k --since "30 days ago" | grep -Ei "i/o
+error|mce|hardware error"' is not recognized as the name of a cmdlet,
+function, script file, or operable program. Check the spelling of the
+name, or if a path was included, verify that the path is correct and try
+again.
+At line:1 char:1
++ CMD='journalctl -k --since "30 days ago" | grep -Ei "i/o error|mce|ha ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (CMD=journalctl ...hardware
+   error":String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\micro> {
+>>     echo "Command Run:"
+>>     echo "$CMD"
+>>     echo ""
+>>     echo "Results:"
+>>     eval "$CMD" || echo "Zero events found"
+>> } > hardware_event_hunt.txt
+At line:6 char:17
++     eval "$CMD" || echo "Zero events found"
++                 ~~
+The token '||' is not a valid statement separator in this version.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorReco
+   rdException
+    + FullyQualifiedErrorId : InvalidEndOfLine
+
+PS C:\Users\micro>
+PS C:\Users\micro> cat hardware_event_hunt.txt
+Command: Get-WinEvent -FilterHashtable @{LogName='System';ProviderName='disk','Microsoft-Windows-WHEA-Logger','Microsoft-Windows-Kernel-Power';StartTime=(Get-Date).AddDays(-30)} -ErrorAction SilentlyContinue | Group-Object ProviderName,Id | Select-Object Count,Name
+
+Count Name
+----- ----
+  201 Microsoft-Windows-Kernel-Power, 566
+   72 Microsoft-Windows-Kernel-Power, 507
+   74 Microsoft-Windows-Kernel-Power, 506
+   50 Microsoft-Windows-Kernel-Power, 107
+   50 Microsoft-Windows-Kernel-Power, 42
+   50 Microsoft-Windows-Kernel-Power, 187
+    6 Microsoft-Windows-Kernel-Power, 41
+   14 Microsoft-Windows-Kernel-Power, 125
+    8 Microsoft-Windows-Kernel-Power, 577
+    8 Microsoft-Windows-Kernel-Power, 109
+    1 Microsoft-Windows-Kernel-Power, 578
+
+
+
+PS C:\Users\micro>

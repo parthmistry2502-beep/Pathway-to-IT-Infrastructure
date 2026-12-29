@@ -1,0 +1,78 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\micro> # 1. Read real evidence lines from local files (never invent readings)
+PS C:\Users\micro> $t1File = ".\hardware_event_hunt.txt"
+PS C:\Users\micro> $t1Line = if (Test-Path $t1File) {
+>>     (Get-Content $t1File | Where-Object { $_ -match '\S' } | Select-Object -Last 1).Trim()
+>> } else {
+>>     "MISSING FILE: hardware_event_hunt.txt not found"
+>> }
+PS C:\Users\micro> $t1Verdict = if ($t1Line -match "Zero events found") {
+>>     "No fault found - '$t1Line'"
+>> } elseif ($t1Line -match "MISSING FILE") {
+>>     $t1Line
+>> } else {
+>>     "Check event details - '$t1Line'"
+>> }
+PS C:\Users\micro>
+PS C:\Users\micro> $t2File = ".\perf_load.csv"
+PS C:\Users\micro> $t2Line = if (Test-Path $t2File) {
+>>     (Get-Content $t2File | Where-Object { $_ -match '\S' } | Select-Object -Last 1).Trim()
+>> } else {
+>>     "MISSING FILE: perf_load.csv not found"
+>> }
+PS C:\Users\micro> $t2Verdict = if ($t2Line -match "MISSING FILE") {
+>>     $t2Line
+>> } else {
+>>     "Check disk % in reading - '$t2Line'"
+>> }
+PS C:\Users\micro>
+PS C:\Users\micro> # 2. Build sanjeevani_fault_register.csv
+PS C:\Users\micro> $rows = @(
+>>     [PSCustomObject]@{
+>>         Ticket_ID     = "T1"
+>>         Symptom       = "random restarts under load"
+>>         First_Tool    = "Event Viewer / Get-WinEvent"
+>>         Command_Run   = "Get-WinEvent -FilterHashtable @{LogName='System';ProviderName='disk','Microsoft-Windows-WHEA-Logger','Microsoft-Windows-Kernel-Power';StartTime=(Get-Date).AddDays(-30)} -ErrorAction SilentlyContinue | Group-Object ProviderName,Id | Select-Object Count,Name"
+>>         Evidence_File = "hardware_event_hunt.txt"
+>>         Verdict       = $t1Verdict
+>>     },
+>>     [PSCustomObject]@{
+>>         Ticket_ID     = "T2"
+>>         Symptom       = "slow terminal with disk at 100 percent"
+>>         First_Tool    = "typeperf"
+>>         Command_Run   = "typeperf -sc 60 -y `"\PhysicalDisk(_Total)\% Disk Time`""
+>>         Evidence_File = "perf_load.csv"
+>>         Verdict       = $t2Verdict
+>>     },
+>>     [PSCustomObject]@{
+>>         Ticket_ID     = "T3"
+>>         Symptom       = "no display on power-on"
+>>         First_Tool    = "Multimeter / POST Card / Bench Check"
+>>         Command_Run   = "LAB ONLY"
+>>         Evidence_File = "psu_rail_check.xlsx"
+>>         Verdict       = "LAB ONLY - multimeter, not tested at home"
+>>     }
+>> )
+PS C:\Users\micro>
+PS C:\Users\micro> $rows | Export-Csv -Path ".\sanjeevani_fault_register.csv" -NoTypeInformation -Encoding UTF8
+PS C:\Users\micro>
+PS C:\Users\micro> # 3. Zip session files into sanjeevani_s2.zip (includes only files that exist)
+PS C:\Users\micro> $filesToZip = @(
+>>     "hardware_event_hunt.txt",
+>>     "perf_idle.csv",
+>>     "perf_load.csv",
+>>     "psu_rail_check.xlsx",
+>>     "sanjeevani_fault_register.csv"
+>> ) | Where-Object { Test-Path $_ }
+PS C:\Users\micro>
+PS C:\Users\micro> if (Test-Path ".\sanjeevani_s2.zip") { Remove-Item ".\sanjeevani_s2.zip" -Force }
+PS C:\Users\micro> Compress-Archive -Path $filesToZip -DestinationPath ".\sanjeevani_s2.zip"
+PS C:\Users\micro>
+PS C:\Users\micro> Get-Content ".\sanjeevani_fault_register.csv"
+"Ticket_ID","Symptom","First_Tool","Command_Run","Evidence_File","Verdict"
+"T1","random restarts under load","Event Viewer / Get-WinEvent","Get-WinEvent -FilterHashtable @{LogName='System';ProviderName='disk','Microsoft-Windows-WHEA-Logger','Microsoft-Windows-Kernel-Power';StartTime=(Get-Date).AddDays(-30)} -ErrorAction SilentlyContinue | Group-Object ProviderName,Id | Select-Object Count,Name","hardware_event_hunt.txt","Check event details - '1 Microsoft-Windows-Kernel-Power, 578'"
+"T2","slow terminal with disk at 100 percent","typeperf","typeperf -sc 60 -y ""\PhysicalDisk(_Total)\% Disk Time""","perf_load.csv","Check disk % in reading - '""12/29/2026 19:56:56.372"",""0.79590034550237609423"",""3172"",""0.41451928250798603104""'"
+"T3","no display on power-on","Multimeter / POST Card / Bench Check","LAB ONLY","psu_rail_check.xlsx","LAB ONLY - multimeter, not tested at home"
+PS C:\Users\micro> python3 - <<'EOF'
