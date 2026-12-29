@@ -1,0 +1,11 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\micro> $cmd = "Get-WinEvent -FilterHashtable @{LogName='System';Level=1,2;StartTime=(Get-Date).AddDays(-7)} -MaxEvents 20"
+PS C:\Users\micro> $cmd | Out-File -FilePath "recent_errors.txt" -Encoding utf8
+PS C:\Users\micro> Invoke-Expression $cmd 2>&1 | Out-File -FilePath "recent_errors.txt" -Append -Encoding utf8
+PS C:\Users\micro> {
+>>   echo "Command: journalctl -p err -b --no-pager | tail -n 20"
+>>   journalctl -p err -b --no-pager | tail -n 20 2>&1
+>> } > recent_errors.txt
+PS C:\Users\micro>
