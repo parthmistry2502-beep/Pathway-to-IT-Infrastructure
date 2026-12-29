@@ -1,0 +1,86 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\micro> # 1. Ensure the target folder exists
+PS C:\Users\micro> $diagDir = "mehta_rao_diag"
+PS C:\Users\micro> if (-not (Test-Path $diagDir)) {
+>>     New-Item -ItemType Directory -Path $diagDir | Out-Null
+>> }
+PS C:\Users\micro>
+PS C:\Users\micro> # 2. Capture read-only storage drive health
+PS C:\Users\micro> Get-PhysicalDisk | Format-List FriendlyName,MediaType,HealthStatus,OperationalStatus | Out-File -FilePath "$diagDir\storage_health.txt" -Encoding utf8
+PS C:\Users\micro>
+PS C:\Users\micro> # 3. Check if the machine has a battery (Laptop vs. Desktop)
+PS C:\Users\micro> $battery = Get-CimInstance -ClassName Win32_Battery -ErrorAction SilentlyContinue
+PS C:\Users\micro> if ($battery) {
+>>     powercfg /batteryreport /output "$diagDir\battery_report.html"
+>>     Write-Host "Laptop detected: battery_report.html saved in $diagDir."
+>> } else {
+>>     "no battery" | Out-File -FilePath "$diagDir\battery_report.html" -Encoding utf8
+>>     Write-Host "Desktop detected: wrote 'no battery' to $diagDir\battery_report.html."
+>> }
+Desktop detected: wrote 'no battery' to mehta_rao_diag\battery_report.html.
+PS C:\Users\micro> # 1. Ensure the target folder exists
+PS C:\Users\micro> mkdir -p mehta_rao_diag
+mkdir : An item with the specified name C:\Users\micro\mehta_rao_diag
+already exists.
+At line:1 char:1
++ mkdir -p mehta_rao_diag
++ ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceExists: (C:\Users\micro\mehta_rao_di
+   ag:String) [New-Item], IOException
+    + FullyQualifiedErrorId : DirectoryExist,Microsoft.PowerShell.Commands
+   .NewItemCommand
+
+PS C:\Users\micro>
+PS C:\Users\micro> # 2. Capture read-only block device info
+PS C:\Users\micro> lsblk -d -o NAME,TYPE,SIZE,ROTA > mehta_rao_diag/storage_health.txt
+lsblk : The term 'lsblk' is not recognized as the name of a cmdlet,
+function, script file, or operable program. Check the spelling of the
+name, or if a path was included, verify that the path is correct and try
+again.
+At line:1 char:1
++ lsblk -d -o NAME,TYPE,SIZE,ROTA > mehta_rao_diag/storage_health.txt
++ ~~~~~
+    + CategoryInfo          : ObjectNotFound: (lsblk:String) [], CommandNo
+   tFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\micro>
+PS C:\Users\micro> # 3. Optional: Check if a battery exists (writes 'no battery' on desktops)
+PS C:\Users\micro> if ls /sys/class/power_supply/BAT* 1> /dev/null 2>&1; then
+At line:1 char:3
++ if ls /sys/class/power_supply/BAT* 1> /dev/null 2>&1; then
++   ~
+Missing '(' after 'if' in if statement.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorReco
+   rdException
+    + FullyQualifiedErrorId : MissingOpenParenthesisInIfStatement
+
+PS C:\Users\micro>     echo "Battery detected (see /sys/class/power_supply/)"
+Battery detected (see /sys/class/power_supply/)
+PS C:\Users\micro> else
+else : The term 'else' is not recognized as the name of a cmdlet,
+function, script file, or operable program. Check the spelling of the
+name, or if a path was included, verify that the path is correct and try
+again.
+At line:1 char:1
++ else
++ ~~~~
+    + CategoryInfo          : ObjectNotFound: (else:String) [], CommandNot
+   FoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\micro>     echo "no battery" > mehta_rao_diag/battery_report.html
+PS C:\Users\micro> fi
+fi : The term 'fi' is not recognized as the name of a cmdlet, function,
+script file, or operable program. Check the spelling of the name, or if a
+path was included, verify that the path is correct and try again.
+At line:1 char:1
++ fi
++ ~~
+    + CategoryInfo          : ObjectNotFound: (fi:String) [], CommandNotFo
+   undException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\micro>
