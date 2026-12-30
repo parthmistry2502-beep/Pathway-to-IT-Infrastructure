@@ -1,0 +1,47 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\micro> $outFile = ".\evidence_NO-102.txt"
+PS C:\Users\micro>
+PS C:\Users\micro> @"
+>> ============================================================
+>> NightOwl Connect — Evidence for Ticket NO-102 (Random Restarts)
+>> Captured On : $(Get-Date -Format "yyyy-MM-dd HH:mm:ss")
+>> Mode        : Read-Only (Event Log Query Only)
+>> ============================================================
+>>
+>> [System Log — Event IDs 41, 1074, 6008 (Last 30 Days)]
+>> "@ | Out-File -FilePath $outFile -Encoding utf8
+PS C:\Users\micro>
+PS C:\Users\micro> $events = Get-WinEvent -FilterHashtable @{
+>>     LogName   = 'System'
+>>     Id        = 41, 1074, 6008
+>>     StartTime = (Get-Date).AddDays(-30)
+>> } -ErrorAction SilentlyContinue
+PS C:\Users\micro>
+PS C:\Users\micro> if ($events) {
+>>     $grouped = $events | Group-Object Id | Select-Object Count, Name
+>>     $grouped | Format-Table -AutoSize | Out-String | Out-File -FilePath $outFile -Append -Encoding utf8
+>>
+>>     $planned    = ($events | Where-Object { $_.Id -eq 1074 }).Count
+>>     $unexpected = ($events | Where-Object { $_.Id -in 41, 6008 }).Count
+>> } else {
+>>     "Zero matching events found in the last 30 days." | Out-File -FilePath $outFile -Append -Encoding utf8
+>>     $planned    = 0
+>>     $unexpected = 0
+>> }
+PS C:\Users\micro>
+PS C:\Users\micro> "Planned: $planned / Unexpected: $unexpected" | Out-File -FilePath $outFile -Append -Encoding utf8
+PS C:\Users\micro>
+PS C:\Users\micro> Write-Host "Saved evidence_NO-102.txt successfully." -ForegroundColor Green
+Saved evidence_NO-102.txt successfully.
+PS C:\Users\micro> Get-WinEvent -FilterHashtable @{LogName='System';Id=41,1074,6008;StartTime=(Get-Date).AddDays(-30)} -ErrorAction SilentlyContinue | Group-Object Id | Select-Object Count,Name
+
+Count Name
+----- ----
+   13 1074
+    6 41
+    6 6008
+
+
+PS C:\Users\micro>

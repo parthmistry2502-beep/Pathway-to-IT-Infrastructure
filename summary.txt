@@ -1,0 +1,18 @@
+============================================================
+NightOwl Connect (Gandhinagar) — Shift Handover (B to C)
+============================================================
+Summary Verification: 6 total tickets | 2 SLA breaches | 2 open tickets
+
+Open Tickets (Empty Resolved_At — Exact Match to Tickets Sheet):
+
+Ticket_ID       : NO-105
+Priority        : P3
+SLA_Due         : 2026-12-31 16:00
+Next Diagnostic : Check USB controller/device status in Device Manager and review System/Display/Hardware event logs (read-only Get-WinEvent); verify physical port power only with PC unplugged.
+
+Ticket_ID       : NO-106
+Priority        : P3
+SLA_Due         : 2026-12-31 23:15
+Next Diagnostic : Run read-only disk check: `chkdsk C:` (no /f or /r) and `Get-PhysicalDisk | Get-StorageReliabilityCounter` (Temperature, Wear, ReadErrorsTotal, WriteErrorsTotal, PowerOnHours); check Task Manager / perfmon disk queue.
+
+============================================================
