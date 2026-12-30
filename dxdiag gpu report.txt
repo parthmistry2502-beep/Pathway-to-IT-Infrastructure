@@ -1,0 +1,52 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\micro> $outFile   = ".\gpu_health.txt"
+PS C:\Users\micro> $dxReport  = ".\gpu_report.txt"
+PS C:\Users\micro>
+PS C:\Users\micro> # 1) Generate dxdiag report (read-only) and wait until file is created
+PS C:\Users\micro> Start-Process -FilePath "dxdiag.exe" -ArgumentList "/t `"$((Resolve-Path .).Path)\gpu_report.txt`"" -Wait
+PS C:\Users\micro>
+PS C:\Users\micro> # 2) Build header
+PS C:\Users\micro> @"
+>> ============================================================
+>> Rangoli Textiles (Surat) — Display Adapter Health Proof
+>> Captured On : $(Get-Date -Format "yyyy-MM-dd HH:mm:ss")
+>> Mode        : Read-Only (No driver updates, rollbacks, or uninstalls)
+>> ============================================================
+>>
+>> [1] dxdiag — Display Devices Section & Notes
+>> "@ | Out-File -FilePath $outFile -Encoding utf8
+PS C:\Users\micro>
+PS C:\Users\micro> if (Test-Path $dxReport) {
+>>     $raw = Get-Content -Path $dxReport -Raw
+>>     if ($raw -match "(?s)(Display Devices\s*-+.*?)(?=\r?\n\s*-+\r?\n|\z)") {
+>>         $matches[1].Trim() | Out-File -FilePath $outFile -Append -Encoding utf8
+>>     } else {
+>>         "Display Devices section not found; check gpu_report.txt manually." | Out-File -FilePath $outFile -Append -Encoding utf8
+>>     }
+>> } else {
+>>     "ERROR: gpu_report.txt was not generated." | Out-File -FilePath $outFile -Append -Encoding utf8
+>> }
+PS C:\Users\micro>
+PS C:\Users\micro> # 3) Last 30 days Display provider events in System log
+PS C:\Users\micro> @"
+>>
+>> [2] System Log — ProviderName='Display' (Last 30 Days)
+>> "@ | Out-File -FilePath $outFile -Append -Encoding utf8
+PS C:\Users\micro>
+PS C:\Users\micro> $events = Get-WinEvent -FilterHashtable @{
+>>     LogName      = 'System'
+>>     ProviderName = 'Display'
+>>     StartTime    = (Get-Date).AddDays(-30)
+>> } -ErrorAction SilentlyContinue
+PS C:\Users\micro>
+PS C:\Users\micro> if ($events) {
+>>     $events | Format-List TimeCreated, Id, LevelDisplayName, Message | Out-String | Out-File -FilePath $outFile -Append -Encoding utf8
+>> } else {
+>>     "Zero Display events" | Out-File -FilePath $outFile -Append -Encoding utf8
+>> }
+PS C:\Users\micro>
+PS C:\Users\micro> Write-Host "Saved gpu_health.txt successfully." -ForegroundColor Green
+Saved gpu_health.txt successfully.
+PS C:\Users\micro>

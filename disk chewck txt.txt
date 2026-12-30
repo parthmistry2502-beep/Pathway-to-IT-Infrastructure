@@ -1,0 +1,42 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\micro> $outFile = ".\disk_check.txt"
+PS C:\Users\micro>
+PS C:\Users\micro> @"
+>> ============================================================
+>> Read-Only Disk Check & Storage Reliability Proof
+>> Captured On : $(Get-Date -Format "yyyy-MM-dd HH:mm:ss")
+>> Mode        : Read-Only (chkdsk C: ONLY — no /f or /r flags)
+>> ============================================================
+>>
+>> [1] chkdsk C: (Read-Only)
+>> "@ | Out-File -FilePath $outFile -Encoding utf8
+PS C:\Users\micro>
+PS C:\Users\micro> chkdsk C: | Out-File -FilePath $outFile -Append -Encoding utf8
+PS C:\Users\micro>
+PS C:\Users\micro> @"
+>>
+>> [2] Get-PhysicalDisk | Get-StorageReliabilityCounter
+>> "@ | Out-File -FilePath $outFile -Append -Encoding utf8
+PS C:\Users\micro>
+PS C:\Users\micro> $fields = @("Temperature", "Wear", "ReadErrorsTotal", "WriteErrorsTotal", "PowerOnHours")
+PS C:\Users\micro> $disks = Get-PhysicalDisk
+PS C:\Users\micro>
+PS C:\Users\micro> foreach ($disk in $disks) {
+>>     "`n--- Disk $($disk.DeviceId): $($disk.FriendlyName) ($($disk.MediaType)) ---" | Out-File -FilePath $outFile -Append -Encoding utf8
+>>     $counter = $disk | Get-StorageReliabilityCounter -ErrorAction SilentlyContinue
+>>
+>>     foreach ($f in $fields) {
+>>         $val = if ($counter) { $counter.$f } else { $null }
+>>         if ($null -eq $val -or "$val".Trim() -eq "") {
+>>             "{0,-18} : not exposed" -f $f | Out-File -FilePath $outFile -Append -Encoding utf8
+>>         } else {
+>>             "{0,-18} : {1}" -f $f, $val | Out-File -FilePath $outFile -Append -Encoding utf8
+>>         }
+>>     }
+>> }
+PS C:\Users\micro>
+PS C:\Users\micro> Write-Host "Saved disk_check.txt successfully." -ForegroundColor Green
+Saved disk_check.txt successfully.
+PS C:\Users\micro> chkdsk C: > disk_check.txtchkdsk C: > disk_check.txtchkdsk C: > disk_check.txtchkdsk C: > disk_check.txtvchkdsk C: > disk_check.txtchkdsk C: > disk_check.txtPS C:\Users\micro>PS C:\Users\micro>chkdsk C: > disk_check.txt

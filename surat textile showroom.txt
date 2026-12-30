@@ -1,0 +1,23 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\micro> {
+>>   echo "============================================================"
+>>   echo "Rangoli Textiles, Surat — RAM Info Record"
+>>   echo "Captured On : $(date '+%Y-%m-%d %H:%M:%S')"
+>>   echo "Status      : memtest not run"
+>>   echo "============================================================"
+>>   echo ""
+>>   sudo dmidecode -t memory
+>> } > ram_test_result.txt
+PS C:\Users\micro> {
+>>   echo "============================================================"
+>>   echo "Rangoli Textiles, Surat — RAM Info Record"
+>>   echo "Captured On : $(date '+%Y-%m-%d %H:%M:%S')"
+>>   echo "Status      : memtest not run"
+>>   echo "============================================================"
+>>   echo ""
+>>   sudo dmidecode -t memory
+>> } > ram_test_result.txt
+PS C:\Users\micro>
+PS C:\Users\micro>

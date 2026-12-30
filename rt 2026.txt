@@ -1,0 +1,13 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\micro> $ramFile   = ".\ram_test_result.txt"
+PS C:\Users\micro> $diskFile  = ".\disk_check.txt"
+PS C:\Users\micro> $gpuFile   = ".\gpu_health.txt"
+PS C:\Users\micro> $ticket    = ".\RT-2026-014.txt"
+PS C:\Users\micro> $zipFile   = ".\rangoli_s4.zip"
+PS C:\Users\micro>
+PS C:\Users\micro> # Check required files exist
+PS C:\Users\micro> foreach ($f in @($ramFile, $diskFile,$gpuFile)) {
+>>     if (-not (Test-Path $f)) {
+>>         Write-Host "ERROR: Missing $f — please generate it first." -ForegroundColor Red
