@@ -1,0 +1,16 @@
+{
+  echo "============================================================"
+  echo "Gyan Setu Classes, Rajkot — Read-Only Boot-Chain Proof"
+  echo "Captured On : $(date '+%Y-%m-%d %H:%M:%S')"
+  echo "============================================================"
+  echo ""
+  echo "[1] lsblk -f"
+  lsblk -f
+  echo ""
+  echo "[2] efibootmgr"
+  efibootmgr
+} > boot_chain_proof.txt
+
+# Zip all session files present in the current directory
+zip -u gyan_setu_s3.zip bios_snapshot.txt setup_1_main.jpg setup_2_boot.jpg setup_3_hardware.jpg post_code_reference.csv post_tickets.csv boot_chain_proof.txt
+
